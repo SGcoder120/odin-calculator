@@ -1,0 +1,195 @@
+.calculator-container {
+    justify-content: center;
+    align-items: center;
+    background-color: #bbb;
+    width: 380px;
+    height: 650px;
+    position: absolute;
+    left: 35%;
+}
+
+div {
+    border-radius: 10px;
+}
+
+.display {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 300px;
+    height: 120px;
+    background-color: white;
+    padding: 20px;
+    font-weight: bold;
+    font-size: 110%;
+}
+
+.calc-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 120%;
+}
+
+.clear-button {
+    position: absolute;
+    top: 200px;
+    left: 20px;
+    width: 160px;
+    height: 70px;
+    background-color: #ff9f9f;
+}
+
+.backspace-button {
+    position: absolute;
+    top: 200px;
+    left: 200px;
+    width: 160px;
+    height: 70px;
+    background-color: #79d0ff;
+}
+
+.seven-button {
+    position: absolute;
+    top: 290px;
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.eight-button {
+    position: absolute;
+    top: 290px;
+    left: 110px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.nine-button {
+    position: absolute;
+    top: 290px;
+    left: 200px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.divide-button {
+    position: absolute;
+    top: 290px;
+    left: 290px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.four-button {
+    position: absolute;
+    top: 380px;
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.five-button {
+    position: absolute;
+    top: 380px;
+    left: 110px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.six-button {
+    position: absolute;
+    top: 380px;
+    left: 200px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.multiply-button {
+    position: absolute;
+    top: 380px;
+    left: 290px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.one-button {
+    position: absolute;
+    top: 470px;
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.two-button {
+    position: absolute;
+    top: 470px;
+    left: 110px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.three-button {
+    position: absolute;
+    top: 470px;
+    left: 200px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.subtract-button {
+    position: absolute;
+    top: 470px;
+    left: 290px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.decimal-button {
+    position: absolute;
+    top: 560px;
+    left: 20px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.zero-button {
+    position: absolute;
+    top: 560px;
+    left: 110px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.equals-button {
+    position: absolute;
+    top: 560px;
+    left: 200px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
+
+.add-button {
+    position: absolute;
+    top: 560px;
+    left: 290px;
+    width: 70px;
+    height: 70px;
+    background-color: white;
+}
