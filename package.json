@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "expr-eval": "^2.0.2",
+    "mathjs": "^15.2.0"
+  }
+}

@@ -1,99 +1,153 @@
-let operand1 = "";
-let operand2 = "";
-let currentOperator = "";
+const display = document.querySelector(".display");
 
-let opStack = [];
+let displayValue = "0";
+let storedValue = null;
+let pendingOperator = null;
+let waitingForSecondValue = false;
+let overwriteNextInput = false;
 
-function operate(op1, op2, currOp) {
-    switch (currOp) {
-        case "+":
-            return op1 + op2;
-            break;
-        case "-":
-            return op1 - op2;
-            break;
-        case "*":
-            return op1 * op2;
-            break;
-        case "/":
-            return op1 / op2;
-            break;
+function updateDisplay(value) {
+    displayValue = String(value);
+    display.textContent = displayValue;
+}
+
+function clearAll() {
+    storedValue = null;
+    pendingOperator = null;
+    waitingForSecondValue = false;
+    overwriteNextInput = false;
+    updateDisplay("0");
+}
+
+function appendDigit(digit) {
+    if (overwriteNextInput) {
+        updateDisplay(digit);
+        overwriteNextInput = false;
+        return;
+    }
+
+    if (waitingForSecondValue) {
+        updateDisplay(digit);
+        waitingForSecondValue = false;
+        return;
+    }
+
+    if (displayValue === "0") {
+        updateDisplay(digit);
+    } else {
+        updateDisplay(displayValue + digit);
     }
 }
 
-document.querySelector(".seven-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "7";
-});
-
-document.querySelector(".eight-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "8";
-});
-
-document.querySelector(".nine-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "9";
-});
-
-document.querySelector(".four-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "4";
-});
-
-document.querySelector(".five-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "5";
-});
-
-document.querySelector(".six-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "6";
-});
-
-document.querySelector(".one-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "1";
-});
-
-document.querySelector(".two-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "2";
-});
-
-document.querySelector(".three-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "3";
-});
-
-document.querySelector(".zero-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "0";
-});
-
-document.querySelector(".decimal-button").addEventListener("click", (e) => {
-    if (!document.querySelector(".display").textContent.includes(".")) {
-        document.querySelector(".display").textContent += ".";
+function appendDecimal() {
+    if (overwriteNextInput) {
+        updateDisplay("0.");
+        overwriteNextInput = false;
+        return;
     }
+
+    if (waitingForSecondValue) {
+        updateDisplay("0.");
+        waitingForSecondValue = false;
+        return;
+    }
+
+    if (!displayValue.includes(".")) {
+        const nextValue = displayValue === "0" ? "0." : displayValue + ".";
+        updateDisplay(nextValue);
+    }
+}
+
+function performCalculation() {
+    if (storedValue === null || pendingOperator === null) {
+        return;
+    }
+
+    const left = Number(storedValue);
+    const right = Number(displayValue);
+    let result;
+
+    switch (pendingOperator) {
+        case "+":
+            result = left + right;
+            break;
+        case "-":
+            result = left - right;
+            break;
+        case "*":
+            result = left * right;
+            break;
+        case "/":
+            result = right === 0 ? "Error" : left / right;
+            break;
+        default:
+            return;
+    }
+
+    storedValue = result;
+    pendingOperator = null;
+    waitingForSecondValue = true;
+    overwriteNextInput = true;
+    updateDisplay(result);
+}
+
+function chooseOperator(nextOperator) {
+    if (pendingOperator && !waitingForSecondValue) {
+        performCalculation();
+        storedValue = displayValue;
+        pendingOperator = nextOperator;
+        waitingForSecondValue = true;
+        overwriteNextInput = false;
+        return;
+    }
+
+    if (pendingOperator && waitingForSecondValue) {
+        pendingOperator = nextOperator;
+        return;
+    }
+
+    storedValue = displayValue;
+    pendingOperator = nextOperator;
+    waitingForSecondValue = true;
+    overwriteNextInput = false;
+}
+
+function backspace() {
+
+    if (displayValue.length <= 1) {
+        updateDisplay("0");
+    } else {
+        updateDisplay(displayValue.slice(0, -1));
+    }
+}
+
+function attachNumberButton(selector, digit) {
+    document.querySelector(selector).addEventListener("click", () => appendDigit(digit));
+}
+
+attachNumberButton(".zero-button", "0");
+attachNumberButton(".one-button", "1");
+attachNumberButton(".two-button", "2");
+attachNumberButton(".three-button", "3");
+attachNumberButton(".four-button", "4");
+attachNumberButton(".five-button", "5");
+attachNumberButton(".six-button", "6");
+attachNumberButton(".seven-button", "7");
+attachNumberButton(".eight-button", "8");
+attachNumberButton(".nine-button", "9");
+
+document.querySelector(".decimal-button").addEventListener("click", appendDecimal);
+document.querySelector(".clear-button").addEventListener("click", clearAll);
+document.querySelector(".backspace-button").addEventListener("click", backspace);
+
+document.querySelector(".add-button").addEventListener("click", () => chooseOperator("+"));
+document.querySelector(".subtract-button").addEventListener("click", () => chooseOperator("-"));
+document.querySelector(".multiply-button").addEventListener("click", () => chooseOperator("*"));
+document.querySelector(".divide-button").addEventListener("click", () => chooseOperator("/"));
+
+document.querySelectorAll(".equals-button, .equal-button").forEach((button) => {
+    button.addEventListener("click", performCalculation);
 });
 
-document.querySelector(".add-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "+";
-});
+updateDisplay("0");
 
-document.querySelector(".subtract-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "-";
-});
-
-document.querySelector(".multiply-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "*";
-});
-
-document.querySelector(".divide-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent += "/";
-});
-
-document.querySelector(".equals-button").addEventListener("click", (e) => {
-    // operate(operand1, operand2, currentOperator);
-    let ans = eval(document.querySelector(".display").textContent);
-    document.querySelector(".display").textContent = ans;
-});
-
-document.querySelector(".clear-button").addEventListener("click", (e) => {
-    document.querySelector(".display").textContent = "";
-});
-
-document.querySelector(".backspace-button").addEventListener("click", (e) => {
-    let newText = document.querySelector(".display").textContent.slice(0, -1);
-    document.querySelector(".display").textContent = newText;
-});
