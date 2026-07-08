@@ -149,5 +149,57 @@ document.querySelectorAll(".equals-button, .equal-button").forEach((button) => {
     button.addEventListener("click", performCalculation);
 });
 
-updateDisplay("0");
+function handleKeyboardInput(event) {
+    if (event.altKey || event.ctrlKey || event.metaKey) {
+        return;
+    }
 
+    switch (event.key) {
+        case "0":
+        case "1":
+        case "2":
+        case "3":
+        case "4":
+        case "5":
+        case "6":
+        case "7":
+        case "8":
+        case "9":
+            event.preventDefault();
+            appendDigit(event.key);
+            break;
+        case ".":
+            event.preventDefault();
+            appendDecimal();
+            break;
+        case "+":
+        case "-":
+        case "*":
+        case "/":
+            event.preventDefault();
+            chooseOperator(event.key);
+            break;
+        case "=":
+        case "Enter":
+            event.preventDefault();
+            performCalculation();
+            break;
+        case "Backspace":
+            event.preventDefault();
+            backspace();
+            break;
+        case "Delete":
+        case "Escape":
+        case "c":
+        case "C":
+            event.preventDefault();
+            clearAll();
+            break;
+        default:
+            break;
+    }
+}
+
+document.addEventListener("keydown", handleKeyboardInput);
+
+updateDisplay("0");
